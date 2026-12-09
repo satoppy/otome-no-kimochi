@@ -1,31 +1,41 @@
-# 乙女のキモチ
+# 乙女のキモチ (Otome no Kimochi)
 
-大人の女性向けの恋愛メディアと、記事を編集する管理画面です。
+Otome no Kimochi is a Japanese-language magazine about dating and relationships for women. Readers can browse and search articles, jump to sections using a table of contents, and find related stories. The editorial dashboard supports writing articles, uploading images, scheduling publication, and managing administrator and writer accounts.
 
-## 主な機能
+[Visit Otome no Kimochi](https://otome.satoppy.com/)
 
-- 記事一覧・検索・予約公開・目次・関連記事
-- 記事編集、画像アップロード、管理者・ライターのユーザ管理
-- PC・スマートフォンに対応した表示
+## Requirements
 
-## 使用技術
+The site uses Laravel 13, Blade, and Eloquent. CSS and JavaScript are served directly from `public/`.
 
-Laravel 13 / Blade / Eloquent / PHP 8.3以上 / MySQL・MariaDB
+- PHP 8.3 or later in the 8.x series, with Argon2id support and the `pdo_mysql` extension
+- Composer 2.2 or later in the 2.x series
+- MySQL or MariaDB
 
-PHPはArgon2id対応が必要です。パスワードはハッシュ化して保存します。
+## Local setup
 
-CSS・JavaScriptは直接配信し、Node.jsでのビルドは不要です。
+1. From the repository root, copy `.env.example` to `.env`.
+2. Create an empty local database. In `.env`, set `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD`. Adjust `DB_HOST` and `DB_PORT` if needed. Set `SITE_DOMAIN` to `http://127.0.0.1:8000` so canonical and social sharing URLs point to your local site.
+3. Install the dependencies, generate the application key, and create the database tables.
 
-## セットアップ
+   ```sh
+   composer install
+   php artisan key:generate
+   php artisan migrate
+   ```
 
-`composer install` 後、`.env.example` を `.env` にコピーし、DB接続情報を設定します。新規導入時は次を実行します。
+4. To use the editorial dashboard, create the first administrator while the users table is empty. Replace `localadmin` with your preferred login ID. The command prompts for a display name and password.
+
+   ```sh
+   php artisan site:admin localadmin
+   ```
+
+5. Start the development server with `php artisan serve`. Open [the local site](http://127.0.0.1:8000/) or [the admin login](http://127.0.0.1:8000/admin/login/).
+
+## Tests
+
+The feature tests use an in-memory SQLite database and require the `pdo_sqlite` extension.
 
 ```sh
-php artisan key:generate
-php artisan migrate
-php artisan serve
+php artisan test
 ```
-
-空のDBに最初の管理者を作る場合は、`php artisan site:admin ログインID` を実行します。
-
-テストは `php artisan test` で実行できます（`pdo_sqlite` が必要です）。
