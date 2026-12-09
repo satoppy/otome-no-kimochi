@@ -1,0 +1,1 @@
+@extends('errors.minimal') @section('code', '419') @section('message', '画面の有効期限が切れました。再読み込みしてください。')

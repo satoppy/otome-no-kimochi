@@ -1,0 +1,1 @@
+@extends('errors.minimal') @section('code', '400') @section('message', '入力内容を確認してください。')

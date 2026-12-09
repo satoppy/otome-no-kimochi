@@ -1,0 +1,2029 @@
+/* ==================================================
+   1. 基本設定
+   色やフォントを変更するときは、ここから調整します。
+   ================================================== */
+
+:root {
+    color-scheme: light;
+    --paper: #fffdfa;
+    --text: #372c32;
+    --sub: #6c5761;
+    --rose: #863851;
+    --pale: #f6e9ec;
+    --line: #e8dce0;
+    --rail: #f8f3f5;
+    --background: var(--paper);
+    --bubble-pale: #fff3b8;
+    --bubble-line: #e8d48e;
+    --heading-font: "Yu Mincho", "Hiragino Mincho ProN", serif;
+    --body-font: "Yu Gothic", "Meiryo", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    background: var(--background);
+}
+
+body {
+    margin: 0;
+    color: var(--text);
+    font: 400 16px / 1.8 var(--body-font);
+    overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button,
+a,
+summary,
+input {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button,
+summary {
+    cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--rose);
+    outline-offset: 4px;
+}
+
+h1 {
+    margin: 12px 0;
+    font: 500 28px / 1.65 var(--heading-font);
+    letter-spacing: 0.045em;
+}
+
+h2 {
+    margin-top: 4px;
+    font: 500 21px / 1.5 var(--heading-font);
+}
+
+.skip-link {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 50;
+    padding: 10px 18px;
+    background: var(--paper);
+    color: var(--rose);
+    transform: translateY(-150%);
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+/* ==================================================
+   2. ページの骨組み（まずはスマホ１列）
+   ================================================== */
+
+.om-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "center"
+        "right"
+        "left";
+    max-width: 768px;
+    margin: 0 auto;
+    background: var(--paper);
+}
+
+.om-center {
+    grid-area: center;
+    min-width: 0;
+    background: var(--paper);
+}
+
+.om-rail {
+    min-width: 0;
+    padding: 28px 16px;
+    background: var(--paper);
+}
+
+.om-right {
+    grid-area: right;
+}
+
+/* 記事の案内とサイト紹介は、役割が切り替わる境目だけ線で区切ります。 */
+.om-right > section + section,
+.om-site-info {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+}
+
+.om-left {
+    grid-area: left;
+}
+
+.om-left .om-browse-links {
+    margin-top: 26px;
+}
+
+.om-site-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.om-site-info h2 {
+    font-size: 17px;
+    text-wrap: balance;
+}
+
+.om-site-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    margin-top: 16px;
+    object-fit: cover;
+}
+
+.om-site-description {
+    margin-top: 12px;
+    color: var(--sub);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.om-left .om-usako-guide {
+    margin-top: 32px;
+}
+
+.om-body {
+    padding: 0 16px;
+}
+
+.om-section {
+    min-width: 0;
+    padding-top: 28px;
+    scroll-margin-top: 16px;
+}
+
+.om-section-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 16px;
+}
+
+.om-kicker {
+    color: var(--rose);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+}
+
+.om-label,
+.om-meta {
+    color: var(--sub);
+    font-size: 11px;
+}
+
+.om-label {
+    white-space: nowrap;
+}
+
+.om-meta {
+    margin-top: 6px;
+}
+
+/* ==================================================
+   3. ヘッダー・検索・メニュー
+   details / summary は HTML 標準の開閉機能です。
+   ================================================== */
+
+.om-header {
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+}
+
+.om-header-inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(44px, 1fr) minmax(0, auto) minmax(44px, 1fr);
+    align-items: center;
+    max-width: 768px;
+    margin: 0 auto;
+    padding: 20px 12px 17px;
+    background: var(--paper);
+}
+
+.om-brand {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    text-align: center;
+}
+
+.om-header .om-logo {
+    justify-content: center;
+    width: clamp(110px, calc(40vw - 38px), 128px);
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.om-logo {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--rose);
+    font: 500 22px / 1.35 var(--heading-font);
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+
+.om-logo img {
+    display: block;
+    flex: 0 0 auto;
+    width: 1.15em;
+    height: 1.15em;
+    object-fit: contain;
+}
+
+/* 元画像の白地を紙色に馴染ませ、手書きの形と色をそのまま使います。 */
+.om-header .om-logo-title {
+    width: 100%;
+    height: auto;
+    transform: translateY(3px);
+    mix-blend-mode: multiply;
+}
+
+/* 手書きタイトルは、形や位置を変えずにピンクを少し濃くします。 */
+.om-header .om-logo-title,
+.om-footer-brand img {
+    transition: filter 200ms ease;
+}
+
+@media (hover: hover) {
+    .om-header .om-logo:hover .om-logo-title,
+    .om-footer-brand:hover img {
+        filter: saturate(1.15) brightness(0.96);
+    }
+}
+
+.om-header .om-logo:focus-visible .om-logo-title,
+.om-footer-brand:focus-visible img {
+    filter: saturate(1.15) brightness(0.96);
+}
+
+.om-header-tagline {
+    margin-top: 6px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-wrap: balance;
+}
+
+.om-header-journal {
+    display: none;
+}
+
+.om-actions {
+    grid-column: 3;
+    grid-row: 1;
+    width: 48px;
+    margin-left: auto;
+}
+
+.om-menu-toggle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    min-width: 48px;
+    min-height: 52px;
+    padding: 2px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.om-menu-toggle:active,
+.om-menu-toggle:focus-visible {
+    color: var(--rose);
+    background: var(--pale);
+}
+
+.om-header-panel {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--pale);
+    color: var(--text);
+}
+
+.om-header-panel::backdrop {
+    background: var(--pale);
+}
+
+html:has(.om-header-panel[open]) {
+    overflow: hidden;
+}
+
+.om-header-dropdown {
+    max-width: 768px;
+    margin: 0 auto;
+    padding: 8px 24px 32px;
+}
+
+.om-menu-heading {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 12px 0 24px;
+    background: var(--pale);
+    z-index: 1;
+}
+
+.om-menu-brand img {
+    display: block;
+    width: 160px;
+    height: auto;
+    mix-blend-mode: multiply;
+}
+
+.om-menu-heading form {
+    margin: 0;
+}
+
+.om-header-dropdown .om-browse-links {
+    margin-top: 20px;
+}
+
+.om-search-page-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.om-search-row {
+    display: flex;
+    gap: 8px;
+}
+
+.om-search-row input {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--paper);
+    color: var(--text);
+    font-size: 16px;
+}
+
+.om-solid {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 4px;
+    background: var(--rose);
+    color: var(--paper);
+    white-space: nowrap;
+}
+
+/* ==================================================
+   4. トップの特集・テーマ
+   ================================================== */
+
+.om-hero {
+    margin: 18px 16px 0;
+}
+
+.om-hero + .om-hero {
+    margin-top: 48px;
+}
+
+.om-feature-link {
+    display: block;
+}
+
+.om-cover {
+    display: block;
+    overflow: hidden;
+    background: var(--pale);
+}
+
+/* 一覧のアイキャッチを3：2にそろえ、本文内の画像は元の比率で表示します。 */
+.om-cover > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: center 24%;
+}
+
+.om-hero-copy {
+    padding-top: 20px;
+}
+
+.om-feature-title,
+.om-reading h1 {
+    margin: 12px 0 16px;
+    font: 500 22px / 1.65 var(--heading-font);
+    letter-spacing: 0.02em;
+    word-break: auto-phrase;
+    text-wrap: balance;
+}
+
+.om-hero-excerpt {
+    color: var(--sub);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* ==================================================
+   5. 記事一覧・ラベル・おすすめ
+   ================================================== */
+
+/* 画像付きの記事一覧は、すべての画面幅で２列にします。 */
+.om-articles,
+.om-ranking {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 16px;
+}
+
+.om-article,
+.om-ranking li {
+    display: grid;
+    min-width: 0;
+}
+
+/* 画像・文字・余白をひとつのリンクにまとめます。 */
+.om-card-link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 12px;
+}
+
+.om-card-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.om-card-copy .om-labels {
+    margin-bottom: 0;
+}
+
+.om-card-excerpt {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    color: var(--sub);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.8;
+}
+
+.om-article .om-card-link {
+    padding: 20px 0;
+}
+
+.om-thumb,
+.om-ranking-image {
+    display: block;
+    aspect-ratio: 3 / 2;
+    background: var(--pale);
+}
+
+.om-thumb {
+    overflow: hidden;
+}
+
+.om-thumb img,
+.om-ranking-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 画像は動かさず、リンクの反応だけを控えめに示します。 */
+.om-cover > img,
+.om-thumb > img,
+.om-ranking-image > img {
+    transition: filter 160ms ease;
+}
+
+@media (hover: hover) {
+    .om-feature-link:hover .om-cover > img,
+    .om-card-link:hover img {
+        filter: brightness(1.04);
+    }
+
+    .om-feature-link:hover .om-feature-title,
+    .om-card-link:hover h3,
+    .om-card-link:hover .om-ranking-title {
+        color: var(--rose);
+    }
+}
+
+.om-labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    margin-bottom: 5px;
+    color: var(--rose);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.om-labels > span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    max-width: 100%;
+    /* 和文フォントの見た目に合わせ、文字を中央から1px下へ補正します。 */
+    padding: 3px 7px 1px;
+    border-radius: 3px;
+    background: var(--pale);
+    overflow-wrap: anywhere;
+}
+
+.om-article h3,
+.om-ranking-title {
+    font: 600 15px / 1.7 var(--body-font);
+}
+
+.om-feature-link:focus-visible .om-feature-title,
+.om-card-link:focus-visible h3,
+.om-card-link:focus-visible .om-ranking-title {
+    color: var(--rose);
+}
+
+.om-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 20px;
+    border: 1px solid var(--line);
+    font-size: 14px;
+}
+
+.om-browse-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 48px;
+    padding: 10px 2px;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+}
+
+.om-browse-links a:first-child {
+    border-top: 1px solid var(--line);
+}
+
+.om-browse-links a[aria-current="page"] {
+    color: var(--rose);
+    font-weight: 700;
+}
+
+.om-browse-links a:hover,
+.om-browse-links a:focus-visible {
+    background: var(--pale);
+}
+
+.om-ranking {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.om-ranking .om-card-link {
+    padding: 14px 0;
+}
+
+.om-ranking-image {
+    width: 100%;
+}
+
+.om-ranking-image img {
+    object-position: 70% 24%;
+}
+
+/* ==================================================
+   6. ウサ子の検索窓
+   ================================================== */
+
+.om-usako-greeting {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.om-usako-image {
+    display: block;
+    flex: 0 0 64px;
+    width: 64px;
+    height: auto;
+    object-fit: contain;
+}
+
+.om-usako-carrot {
+    display: block;
+    flex: 0 0 40px;
+    align-self: flex-end;
+    width: 40px;
+    height: auto;
+    object-fit: contain;
+}
+
+.om-usako-message {
+    min-width: 0;
+    margin: 0;
+}
+
+.om-usako-message label {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    min-width: 0;
+    max-width: 240px;
+    min-height: 54px;
+    padding: 10px 14px;
+    border: 1px solid var(--bubble-line);
+    border-radius: 11px;
+    background: var(--bubble-pale);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.7;
+    text-align: left;
+    text-wrap: balance;
+}
+
+.om-usako-message label::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -6px;
+    width: 10px;
+    height: 10px;
+    border-bottom: 1px solid var(--bubble-line);
+    border-left: 1px solid var(--bubble-line);
+    background: var(--bubble-pale);
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.om-usako-field {
+    display: flex;
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--paper);
+}
+
+.om-usako-field:focus-within {
+    border-color: var(--rose);
+    box-shadow: 0 0 0 3px #86385114;
+}
+
+.om-usako-field input {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 9px 8px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.om-usako-field input::placeholder {
+    color: var(--sub);
+    opacity: 1;
+}
+
+.om-usako-field input:focus-visible {
+    outline: none;
+}
+
+.om-usako-search {
+    display: flex;
+    flex: 0 0 44px;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--rose);
+}
+
+.om-usako-search:focus-visible {
+    outline-offset: -4px;
+}
+
+/* ==================================================
+   7. 記事本文・目次・検索ページ
+   ================================================== */
+
+.om-list-heading {
+    padding: 22px 0;
+}
+
+.om-reading {
+    padding-top: 22px;
+}
+
+.om-list-heading h1 {
+    margin: 8px 0 12px;
+}
+
+.om-list-heading > p:not(.om-kicker) {
+    color: var(--sub);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.om-count {
+    display: block;
+    margin-top: 12px;
+    color: var(--rose);
+    font-size: 12px;
+}
+
+.om-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: 28px 0;
+    font-size: 13px;
+}
+
+.om-pagination a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.om-reading-meta {
+    font-size: 12px;
+}
+
+.om-toc {
+    margin: 24px 0 30px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    background: var(--rail);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.om-toc > p {
+    color: var(--rose);
+    font-weight: 700;
+}
+
+.om-toc ol {
+    margin: 10px 0 0;
+    padding-left: 24px;
+}
+
+.om-toc li + li {
+    margin-top: 8px;
+}
+
+.om-prose {
+    font-size: 16px;
+    line-height: 2.05;
+}
+
+.om-prose > p {
+    margin: 1.5em 0;
+}
+
+.om-prose h2 {
+    margin: 2em 0 1em;
+    padding-bottom: 10px;
+    font-size: 23px;
+    line-height: 1.7;
+    scroll-margin-top: 20px;
+}
+
+.om-prose h3 {
+    margin: 1.8em 0 0.7em;
+    font-size: 18px;
+}
+
+.om-prose ul,
+.om-prose ol {
+    margin: 1.5em 0;
+    padding-left: 1.5em;
+}
+
+.om-prose li {
+    margin: 0.6em 0;
+}
+
+.om-prose a {
+    color: var(--rose);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.om-prose img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 1.5em auto;
+}
+
+.om-prose blockquote {
+    margin: 1.5em 0;
+    padding: 14px 18px;
+    border-left: 3px solid var(--rose);
+    background: var(--pale);
+    font-size: 15px;
+}
+
+.om-prose table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.om-prose td,
+.om-prose th {
+    padding: 10px;
+    border: 1px solid var(--line);
+}
+
+.om-article-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-top: 30px;
+}
+
+/* タグは下線付きのリンクにし、背景付きのラベルと区別します。 */
+.om-article-tags a {
+    display: flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 6px 0;
+    color: var(--rose);
+    font-size: 13px;
+    text-decoration: underline;
+    text-decoration-color: #c493a4;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+
+.om-article-tags a:hover,
+.om-article-tags a:focus-visible {
+    color: #6a2c40;
+    text-decoration-color: currentColor;
+}
+
+.om-search-page-form {
+    padding: 20px 0;
+}
+
+.om-search-status,
+.om-empty {
+    margin: 8px 0 4px;
+    color: var(--sub);
+    font-size: 13px;
+}
+
+.om-empty {
+    padding: 28px 0;
+}
+
+/* ==================================================
+   8. フッター
+   ================================================== */
+
+.om-footer {
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+    background: var(--pale);
+    text-align: center;
+}
+
+.om-footer-inner {
+    position: relative;
+    max-width: 1458px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+.om-footer-scene {
+    --fruit-width: 21px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    width: min(100%, 270px);
+    margin: 16px auto 0;
+    pointer-events: none;
+}
+
+.om-footer-tree,
+.om-footer-girl {
+    position: relative;
+}
+
+.om-footer-tree-image {
+    display: block;
+    width: auto;
+    height: 132px;
+    transform: translateY(6px);
+}
+
+/* 実は根元に3つ、女の子の足元に2つ。少しずつ向きと奥行きを変えます。 */
+.om-footer-fruit {
+    position: absolute;
+    bottom: -9px;
+    width: var(--fruit-width);
+    height: auto;
+}
+
+.om-footer-fruit.fruit-1 {
+    left: 0;
+    transform: rotate(-48deg);
+}
+
+.om-footer-fruit.fruit-2 {
+    left: 77%;
+    bottom: -6px;
+    transform: rotate(22deg);
+}
+
+.om-footer-fruit.fruit-3 {
+    left: 95%;
+    bottom: -12px;
+    transform: rotate(75deg);
+}
+
+.om-footer-fruit.fruit-4 {
+    right: calc(100% + 2 * var(--fruit-width));
+    transform: rotate(-68deg);
+}
+
+.om-footer-fruit.fruit-5 {
+    right: calc(100% + 10px);
+    bottom: -7px;
+    transform: rotate(35deg);
+}
+
+.om-footer-character {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: calc(120px * 170 / 360);
+    height: 120px;
+    pointer-events: auto;
+}
+
+/* 足元に、柔らかい楕円の影を置きます。 */
+.om-footer-character::before {
+    content: "";
+    position: absolute;
+    bottom: -11px;
+    left: 46%;
+    width: 80%;
+    height: 6px;
+    border-radius: 50%;
+    background: rgb(110 52 72 / 28%);
+    filter: blur(2px);
+    transform: translateX(-50%);
+}
+
+.om-footer-character img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: translateY(8px);
+    transform-origin: center bottom;
+    transition: transform 200ms ease-out, filter 200ms ease-out;
+}
+
+/* 足元の影は固定したまま、女の子だけが少し首をかしげるように傾きます。 */
+@media (hover: hover) {
+    .om-footer-character:hover img {
+        transform: translateY(8px) rotate(-3deg);
+        filter: brightness(1.04);
+    }
+}
+
+.om-footer-character:focus-visible img {
+    filter: brightness(1.04);
+}
+
+.om-footer-brand {
+    display: block;
+    width: 110px;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.om-footer-brand img {
+    display: block;
+    width: 100%;
+    height: auto;
+    mix-blend-mode: multiply;
+}
+
+.om-footer-tagline {
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+.om-footer-copyright {
+    display: block;
+    padding: 12px 16px;
+    background: #c993a3;
+    color: var(--text);
+    font-size: 12px;
+}
+
+/* ==================================================
+   9. 管理画面
+   ================================================== */
+
+.om-admin,
+.om-admin-header-inner {
+    max-width: var(--admin-width, 960px);
+    margin: 0 auto;
+    padding-inline: 16px;
+}
+
+.om-admin {
+    padding-block: clamp(24px, 5vw, 40px) 32px;
+}
+
+.om-admin-header {
+    border-bottom: 1px solid #cecece;
+    background: #e4e4e4;
+    color: #494949;
+    font-family: system-ui, "Yu Gothic", "Meiryo", sans-serif;
+}
+
+.om-admin-header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 20px;
+    min-height: 60px;
+    padding-block: 8px;
+}
+
+.om-admin-header-title {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.om-admin-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 16px;
+    max-width: 100%;
+    margin-inline-start: auto;
+    font-size: 14px;
+}
+
+.om-admin-account {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 100%;
+}
+
+.om-admin-username {
+    padding-inline-start: 16px;
+    border-inline-start: 1px solid #c5c5c5;
+    color: var(--sub);
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.om-admin-account button {
+    white-space: nowrap;
+}
+
+.om-admin-header nav a,
+.om-admin-header nav button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+}
+
+.om-admin-header nav a[aria-current="page"],
+.om-admin-header nav a:hover,
+.om-admin-header nav button:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.om-admin-page {
+    --paper: #fcfcfc;
+    --text: #525252;
+    --sub: #666;
+    --line: #d8d8d8;
+    --admin-focus: #808080;
+    --body-font: system-ui, "Yu Gothic", "Meiryo", sans-serif;
+    min-height: 100svh;
+    background: #f4f4f4;
+    accent-color: #707070;
+}
+
+.om-admin-page :focus-visible {
+    outline-color: var(--admin-focus);
+}
+
+.om-admin-login-page {
+    --admin-width: 480px;
+}
+
+.om-admin-login,
+.om-admin-editor {
+    padding: 24px 20px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--text);
+    font-size: 14px;
+}
+
+.om-admin h1 {
+    margin: 0;
+    font: 500 18px / 1.5 var(--body-font);
+    letter-spacing: 0.02em;
+}
+
+.om-admin-login h1 {
+    margin-bottom: 24px;
+}
+
+.om-admin-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-bottom: 20px;
+}
+
+.om-admin-toolbar h1 small {
+    color: var(--sub);
+    font: 400 13px / 1.7 var(--body-font);
+    margin-inline-start: 6px;
+    white-space: nowrap;
+}
+
+.om-admin-login form {
+    display: grid;
+    gap: 20px;
+}
+
+.om-admin-login .om-admin-field {
+    margin: 0;
+}
+
+.om-admin-field {
+    display: block;
+    margin: 16px 0;
+    color: var(--sub);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.om-admin-field input,
+.om-admin-field select,
+.om-admin-field textarea {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 8px;
+    padding: 10px 12px;
+    border: 1px solid #bcbcbc;
+    border-radius: 2px;
+    background: var(--paper);
+    color: var(--text);
+    font: 400 16px / 1.6 var(--body-font);
+}
+
+.om-admin-field :is(input, select, textarea):focus {
+    border-color: var(--admin-focus);
+    box-shadow: inset 0 0 0 1px var(--admin-focus);
+    outline: none;
+}
+
+.om-admin-primary,
+.om-admin-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 8px 16px;
+    border: 1px solid #cbcbcb;
+    border-radius: 2px;
+    background: #e1e1e1;
+    color: #494949;
+    font: 500 15px / 1.6 var(--body-font);
+}
+
+.om-admin-secondary {
+    background: var(--paper);
+}
+
+.om-admin-login button {
+    width: 100%;
+}
+
+@media (hover: hover) {
+    .om-admin-primary:hover {
+        background: #e8e8e8;
+    }
+
+    .om-admin-secondary:hover {
+        background: #f2f2f2;
+    }
+}
+
+.om-admin-error {
+    margin: -6px 0;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.om-admin-table {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    background: var(--paper);
+}
+
+.om-admin-table table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.om-admin-table th,
+.om-admin-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+.om-admin-table thead {
+    background: #ededed;
+}
+
+.om-admin-table tbody tr:last-child th,
+.om-admin-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.om-admin-table tbody tr:hover {
+    background: #f6f6f6;
+}
+
+.om-admin-table a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.om-users-table {
+    container-type: inline-size;
+}
+
+.om-users-table table {
+    --table-width: max(880px, 100cqw);
+    --no-width: 56px;
+    --actions-width: 152px;
+    min-width: 880px;
+}
+
+.om-users-no-column {
+    width: var(--no-width);
+}
+
+/* No・操作欄を除く幅を、ID・パスワード・表示名・権限に 4:13:4:3 で配分します。 */
+.om-users-short-column {
+    width: calc((var(--table-width) - var(--no-width) - var(--actions-width)) / 6);
+}
+
+.om-users-role-column {
+    width: calc((var(--table-width) - var(--no-width) - var(--actions-width)) / 8);
+}
+
+.om-users-actions-column {
+    width: var(--actions-width);
+}
+
+.om-users-table td {
+    vertical-align: middle;
+}
+
+.om-users-table :is(th, td):first-child {
+    text-align: center;
+}
+
+.om-users-table th:last-child {
+    text-align: right;
+}
+
+.om-users-table .om-admin-field {
+    position: relative;
+    margin: 0;
+}
+
+.om-users-table .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.om-users-table .om-admin-field :is(input, select) {
+    min-height: 42px;
+    margin: 0;
+    padding: 8px;
+    font-size: 14px;
+}
+
+.om-users-table :is(th, td):nth-child(5),
+.om-users-table .om-admin-field select {
+    padding-inline: 4px;
+}
+
+.om-users-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+}
+
+.om-users-actions :is(.om-admin-primary, .om-admin-secondary) {
+    min-height: 42px;
+    padding: 8px 10px;
+    font-size: 13px;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.om-users-actions button:disabled {
+    border-color: #dedede;
+    background: #f1f1f1;
+    color: #888;
+    cursor: not-allowed;
+}
+
+.om-users-action-reason {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: right;
+}
+
+.om-management-list {
+    display: grid;
+    gap: 20px;
+}
+
+.om-management-article {
+    padding: 16px clamp(10px, 2vw, 20px);
+    border: 1px solid var(--line);
+    background: var(--paper);
+}
+
+.om-management-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+}
+
+.om-management-row + .om-management-row {
+    margin-top: 12px;
+}
+
+.om-management-row .om-admin-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 180px;
+    min-width: 0;
+    margin: 0;
+}
+
+.om-management-row .om-admin-field > span {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+.om-management-row .om-admin-field input,
+.om-management-row .om-admin-field select {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    padding: 8px 10px;
+}
+
+.om-management-row .om-management-title {
+    flex: 2 1 300px;
+}
+
+.om-management-row .om-management-publishAt {
+    flex: 0 1 264px;
+}
+
+.om-management-row .om-management-author {
+    flex: 0 1 160px;
+}
+
+.om-management-id {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 72px;
+    min-height: 44px;
+    color: var(--sub);
+    font-size: 14px;
+}
+
+.om-management-id strong {
+    color: var(--text);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}
+
+.om-management-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+    margin-left: auto;
+}
+
+.om-management-actions > :is(a, button) {
+    min-height: 44px;
+}
+
+.om-management-options {
+    display: flex;
+    gap: 16px;
+    flex: 0 0 auto;
+}
+
+.om-management-options label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.om-management-options input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.om-admin-field textarea {
+    resize: vertical;
+    line-height: 1.8;
+}
+
+.om-admin-field .om-admin-html {
+    font-family: Consolas, "Yu Gothic", monospace;
+    tab-size: 4;
+}
+
+/* 本文のHTML入力を補助する、小さな編集ツールです。 */
+.om-editor-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.om-editor-tools button,
+.om-editor-upload > summary {
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: #f2f2f2;
+    color: var(--text);
+    font: 400 13px / 1.6 var(--body-font);
+    cursor: pointer;
+}
+
+.om-editor-tools button:hover,
+.om-editor-upload > summary:hover {
+    background: #e8e8e8;
+}
+
+.om-editor-upload {
+    margin-top: 8px;
+}
+
+.om-editor-upload[open] {
+    padding: 12px;
+    border: 1px solid var(--line);
+}
+
+.om-editor-upload[open] > summary {
+    margin: -12px -12px 0;
+    border-width: 0 0 1px;
+}
+
+.om-editor-upload .om-admin-help {
+    margin-bottom: 12px;
+}
+
+.om-editor-message {
+    margin: 12px 0;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.om-editor-message:empty {
+    display: none;
+}
+
+.om-admin-editor button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.om-admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.om-admin-actions > .om-admin-primary {
+    margin-inline-start: auto;
+}
+
+.om-admin-editor > .om-admin-field:first-of-type {
+    margin-top: 0;
+}
+
+.om-admin-editor .om-admin-actions {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+}
+
+.om-admin-help {
+    margin: -8px 0 20px;
+    color: var(--sub);
+    font-size: 13px;
+}
+
+.om-admin-group {
+    min-width: 0;
+    margin: 24px 0;
+    padding: 16px;
+    border: 1px solid var(--line);
+}
+
+.om-admin-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    font-size: 14px;
+}
+
+.om-admin-options label {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.om-admin-notice,
+.om-admin-errors {
+    margin: 20px 0;
+    padding: 16px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    font-size: 14px;
+}
+
+.om-admin-errors ul {
+    margin-bottom: 0;
+    padding-left: 20px;
+}
+
+.om-admin-errors,
+.om-admin-field [aria-invalid="true"],
+.om-admin-group[aria-invalid="true"] {
+    border-inline-start: 3px solid #707070;
+}
+
+/* ==================================================
+   10. エラー画面（DBを使わない独立した１列）
+   ================================================== */
+
+.om-error-page {
+    display: flex;
+    flex-direction: column;
+    max-width: 768px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 4vw, 32px);
+    background: var(--paper);
+}
+
+.om-error-header {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.om-error-header > p {
+    margin-top: 8px;
+    font-size: 11px;
+}
+
+.om-error-main {
+    flex: 1;
+    align-content: center;
+    padding: 48px 0;
+    text-align: center;
+}
+
+.om-error-usako {
+    display: block;
+    width: 76px;
+    height: 88px;
+    margin: 0 auto 12px;
+    object-fit: contain;
+}
+
+.om-error-code {
+    color: var(--rose);
+    font: 500 clamp(76px, 16vw, 112px) / 1.1 var(--heading-font);
+    letter-spacing: 0.06em;
+}
+
+.om-error-main h1 {
+    margin: 20px 0 14px;
+    font-size: clamp(22px, 4vw, 28px);
+}
+
+.om-error-message {
+    max-width: 32em;
+    margin: 0 auto;
+    color: var(--sub);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.om-error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px 24px;
+    margin-top: 28px;
+    font-size: 14px;
+}
+
+.om-error-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+}
+
+.om-error-link,
+.om-error-footer a {
+    color: var(--rose);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.om-error-footer {
+    padding: 22px 0;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    font-size: 12px;
+}
+
+.om-error-footer small {
+    display: block;
+    margin-top: 12px;
+    color: var(--sub);
+}
+
+/* ==================================================
+   12. PC：960px以上は２列、1300px以上は３列
+   基本の１列表示から、PCで変える部分だけを上書きします。
+   ================================================== */
+
+@media (min-width: 960px) {
+    .om-footer-inner {
+        min-height: 180px;
+        padding-top: 32px;
+        padding-bottom: 24px;
+    }
+
+    .om-footer-brand {
+        width: 160px;
+    }
+
+    .om-footer-tagline {
+        font-size: 13px;
+    }
+
+    .om-footer-tagline br {
+        display: none;
+    }
+
+    .om-footer-scene {
+        --fruit-width: 27px;
+        position: absolute;
+        inset-inline: 0;
+        bottom: 0;
+        width: 84%;
+        max-width: 1126px;
+        margin: 0 auto;
+    }
+
+    .om-footer-tree-image {
+        height: 164px;
+    }
+
+    .om-footer-fruit.fruit-3 {
+        left: 128%;
+    }
+
+    .om-footer-character {
+        width: calc(160px * 170 / 360);
+        height: 160px;
+    }
+
+    .om-layout {
+        max-width: 1126px;
+        /* 中央782px＝画像736px＋左右の余白46px */
+        /* 左右列344px＝画像300px＋左右の余白44px */
+        grid-template-columns: 344px minmax(0, 782px);
+        grid-template-areas:
+            "left center"
+            "left right";
+        grid-template-rows: 1fr auto;
+        align-items: stretch;
+    }
+
+    .om-center {
+        min-height: 100vh;
+        padding-bottom: 36px;
+    }
+
+    .om-rail {
+        padding: 32px 22px;
+    }
+
+    .om-list-heading {
+        padding-top: 32px;
+    }
+
+    .om-site-info {
+        display: block;
+    }
+
+    .om-right > section + section,
+    .om-site-info {
+        margin-top: 32px;
+        padding-top: 32px;
+    }
+
+    .om-koharu-profile {
+        margin-top: 56px;
+    }
+
+    .om-rail h2 {
+        margin: 8px 0;
+        font-size: 17px;
+        line-height: 1.6;
+    }
+
+    .om-rail .om-browse-links a {
+        font-size: 13px;
+    }
+
+    .om-header-inner {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        max-width: 1126px;
+        min-height: 118px;
+        padding: 20px 22px;
+    }
+
+    .om-brand {
+        display: contents;
+    }
+
+    .om-actions {
+        display: none;
+    }
+
+    .om-actions:has(.om-header-panel[open]) {
+        display: block;
+    }
+
+    .om-logo {
+        font-size: 25px;
+        letter-spacing: 0.06em;
+    }
+
+    .om-header .om-logo {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
+        justify-content: flex-start;
+        width: 184px;
+        margin: 0;
+        font-size: 28px;
+    }
+
+    .om-header-journal {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: center;
+        display: block;
+        color: #a77d88;
+        font: 400 24px / 1.4 var(--heading-font);
+        letter-spacing: 0.2em;
+        white-space: nowrap;
+        pointer-events: none;
+    }
+
+    .om-header-tagline {
+        grid-column: 3;
+        grid-row: 1;
+        justify-self: end;
+        max-width: 100%;
+        margin: 0;
+        font-size: 13px;
+        text-align: right;
+    }
+
+    .om-body {
+        padding: 0 23px;
+    }
+
+    .om-hero {
+        margin: 22px 23px 0;
+    }
+
+    .om-hero + .om-hero {
+        margin-top: 64px;
+    }
+
+    .om-hero-copy {
+        padding-top: 22px;
+    }
+
+    .om-feature-title,
+    .om-reading h1 {
+        font-size: 30px;
+    }
+
+    .om-article h3,
+    .om-ranking-title {
+        font-size: 16px;
+    }
+
+    .om-meta {
+        margin-top: 9px;
+    }
+}
+
+@media (min-width: 1300px) {
+    .om-layout {
+        /* 左右344px＋中央最大782px */
+        max-width: 1470px;
+        grid-template-columns: 344px minmax(0, 782px) 344px;
+        grid-template-areas:
+            "left center right";
+        grid-template-rows: 1fr;
+    }
+
+    .om-header-inner {
+        max-width: 1470px;
+    }
+
+    .om-ranking,
+    .om-right .om-articles {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* 動きを減らす設定への対応（画面幅とは別の条件です） */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .om-cover > img,
+    .om-thumb > img,
+    .om-ranking-image > img,
+    .om-footer-character img,
+    .om-header .om-logo-title,
+    .om-footer-brand img {
+        transition: none;
+    }
+
+    .om-footer-character:hover img {
+        transform: translateY(8px);
+    }
+}

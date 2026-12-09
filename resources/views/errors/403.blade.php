@@ -1,0 +1,1 @@
+@extends('errors.minimal') @section('code', '403') @section('message', 'この操作を行う権限がありません。')

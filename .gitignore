@@ -1,0 +1,44 @@
+# 環境ごとの設定・認証情報
+.env
+.env.*
+!/.env.example
+/auth.json
+.htpasswd
+*.pem
+*.key
+*.ppk
+*.p12
+*.pfx
+
+# Composer・npmの依存ライブラリとビルド生成物
+/vendor/
+/node_modules/
+/public/hot
+/public/build/
+/public/storage
+
+# 記事のアップロード画像（フォルダ保持・保護設定は含める）
+/public/uploads/*
+!/public/uploads/.gitignore
+!/public/uploads/.htaccess
+
+# DBの実データ・バックアップ
+*.sql
+*.sql.gz
+*.sqlite*
+
+# 実行時データはstorage・bootstrap/cache内の.gitignoreでも除外
+/storage/pail/
+*.log
+
+# テスト結果・エディタ・OSの一時ファイル
+/.phpunit.cache/
+/.phpunit.result.cache
+/.idea/
+/.vscode/
+/.fleet/
+/.nova/
+/.zed/
+.phpactor.json
+.DS_Store
+Thumbs.db
